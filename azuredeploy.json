@@ -2,7 +2,7 @@
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
   "metadata": {
-    "description": "Default ARM Template for Windows Virtual Machine deployment"
+    "description": "Default ARM Template for Windows Virtual Machine deployment to Mytests resource group"
   },
   "parameters": {
     "projectName": {
@@ -26,14 +26,14 @@
     },
     "location": {
       "type": "string",
-      "defaultValue": "[resourceGroup().location]",
+      "defaultValue": "eastus",
       "metadata": {
         "description": "Location for all resources"
       }
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_B2s",
+      "defaultValue": "Standard_B1s",
       "allowedValues": [
         "Standard_B1s",
         "Standard_B2s",
@@ -70,9 +70,11 @@
     "osDiskName": "[concat(parameters('projectName'), '-osdisk-', parameters('environment'))]",
     "vnetAddressPrefix": "10.0.0.0/16",
     "subnetAddressPrefix": "10.0.0.0/24",
+    "resourceGroupName": "Mytests",
     "tags": {
       "environment": "[parameters('environment')]",
       "project": "[parameters('projectName')]",
+      "resourceGroup": "Mytests",
       "created": "[utcNow('u')]"
     }
   },
@@ -312,6 +314,13 @@
       "value": "[concat('mstsc /v:', reference(resourceId('Microsoft.Network/publicIPAddresses', variables('pipName'))).dnsSettings.fqdn)]",
       "metadata": {
         "description": "RDP connection command for the VM"
+      }
+    },
+    "resourceGroup": {
+      "type": "string",
+      "value": "[variables('resourceGroupName')]",
+      "metadata": {
+        "description": "Resource group where resources are deployed"
       }
     }
   }
